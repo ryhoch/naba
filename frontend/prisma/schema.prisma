@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Team {
+  id            String   @id @default(cuid())
+  name          String   @unique
+  abbreviation  String?
+  logoUrl       String?
+  logoSlug      String?
+  preseasonRank Int      @default(0)
+  powerScore    Float    @default(0)
+  division      String   @default("A")
+  xAccount      String?
+  videoClips    Json?
+  wins          Int      @default(0)
+  losses        Int      @default(0)
+  pointsFor     Int      @default(0)
+  pointsAgainst Int      @default(0)
+  createdAt     DateTime @default(now())
+  players       Player[]
+  homeGames     Game[]   @relation("HomeTeam")
+  awayGames     Game[]   @relation("AwayTeam")
+  seriesAsTeam1 PlayoffSeries[] @relation("SeriesTeam1")
+  seriesAsTeam2 PlayoffSeries[] @relation("SeriesTeam2")
+  seriesWon     PlayoffSeries[] @relation("SeriesWinner")
+}
+
+model Player {
+  id            String           @id @default(cuid())
+  name          String
+  teamId        String
+  position      String?
+  jerseyNumber  Int?
+  headshotUrl   String?
+  isActive      Boolean          @default(true)
+  isSubstitute  Boolean          @default(false)
+  preseasonRank Int              @default(0)
+  powerScore    Float            @default(0)
+  seasonPPG     Float?
+  createdAt     DateTime         @default(now())
+  team          Team             @relation(fields: [teamId], references: [id])
+  stats         PlayerGameStat[]
+}
+
+model Game {
+  id            String           @id @default(cuid())
+  homeTeamId    String
+  awayTeamId    String
+  homeScore     Int?
+  awayScore     Int?
+  playedAt      DateTime?
+  status        String           @default("SCHEDULED")
+  week          Int?
+  season        String           @default("Season VI")
+  createdAt     DateTime         @default(now())
+  homeTeam      Team             @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeam      Team             @relation("AwayTeam", fields: [awayTeamId], references: [id])
+  playerStats   PlayerGameStat[]
+}
+
+model PlayerGameStat {
+  id                String   @id @default(cuid())
+  playerId          String
+  gameId            String
+  points            Int      @default(0)
+  rebounds          Int      @default(0)
+  assists           Int      @default(0)
+  blocks            Int      @default(0)
+  offRebounds       Int      @default(0)
+  defRebounds       Int      @default(0)
+  fgMade            Int      @default(0)
+  fgAttempted       Int      @default(0)
+  twoPointMade      Int      @default(0)
+  twoPointAttempted Int      @default(0)
+  steals            Int      @default(0)
+  dunks             Int      @default(0)
+  airballs          Int      @default(0)
+  createdAt         DateTime @default(now())
+  player            Player   @relation(fields: [playerId], references: [id])
+  game              Game     @relation(fields: [gameId], references: [id])
+
+  @@unique([playerId, gameId])
+}
+
+model PlayoffSeries {
+  id             String        @id @default(cuid())
+  season         String        @default("Season VI")
+  round          Int
+  seriesIndex    Int
+  seriesType     String        @default("Best of 3")
+  team1Id        String?
+  team2Id        String?
+  team1Seed      Int?
+  team2Seed      Int?
+  team1Wins      Int           @default(0)
+  team2Wins      Int           @default(0)
+  winnerId       String?
+  nextSeriesId   String?
+  nextSeriesSlot Int?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  team1          Team?         @relation("SeriesTeam1", fields: [team1Id], references: [id])
+  team2          Team?         @relation("SeriesTeam2", fields: [team2Id], references: [id])
+  winner         Team?         @relation("SeriesWinner", fields: [winnerId], references: [id])
+  games          PlayoffGame[]
+}
+
+model PlayoffGame {
+  id         String        @id @default(cuid())
+  seriesId   String
+  gameNumber Int
+  team1Score Int?
+  team2Score Int?
+  playedAt   DateTime?
+  createdAt  DateTime      @default(now())
+  series     PlayoffSeries @relation(fields: [seriesId], references: [id])
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id         String   @id @default(cuid())
+  title      String
+  content    String   @db.Text
+  excerpt    String
+  imageUrl   String?
+  videoUrl   String?
+  authorName String   @default("NABA Staff")
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model VideoConfig {
+  id        String   @id @default(cuid())
+  type      String
+  title     String
+  url       String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+

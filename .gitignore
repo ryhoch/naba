@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# Environment files — NEVER commit these
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+.env
+.env.local
+
+# Build artifacts
+frontend/tsconfig.tsbuildinfo
+
+
+# Prisma
+frontend/prisma/*.db
+frontend/prisma/*.db-journal
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*
+.vercel
+
+# Local image uploads (use object storage in production)
+frontend/public/uploads/
+
+.vercel

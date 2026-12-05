@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: 'Barlow Condensed', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #F0F0F0;
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg,
+    rgba(27,79,168,0.15) 0%,
+    transparent 50%,
+    rgba(200,16,46,0.15) 100%);
+}
+
+.card-base {
+  background: #16191f;
+  border: 1px solid #1e2230;
+  border-radius: 8px;
+}
+
+.card-hover {
+  transition: all 0.2s ease;
+}
+.card-hover:hover {
+  background: #1c2029;
+  border-color: rgba(27,79,168,0.5);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(27,79,168,0.4);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(200,16,46,0.4);
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.logo-placeholder {
+  background: linear-gradient(135deg, #1B4FA8, #C8102E);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  color: #F0F0F0;
+  border-radius: 8px;
+}
+
+@layer utilities {
+  .text-gradient-naba {
+    background: linear-gradient(135deg, #1B4FA8, #C8102E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #1B4FA8, #4A7FD4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111318; }
+::-webkit-scrollbar-thumb { background: #1e2230; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #1B4FA8; }
+
+/* ESPN utility classes */
+.espn-section-header {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a8599;
+  padding-left: 10px;
+  border-left: 3px solid #C8102E;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.espn-card {
+  background: #16191f;
+  border: 1px solid #1e2230;
+  border-radius: 8px;
+}
+
+.espn-stat-big {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.espn-rank-gold   { background: rgba(201,168,76,0.15); color: #C9A84C; }
+.espn-rank-silver { background: rgba(157,168,183,0.15); color: #9DA8B7; }
+.espn-rank-bronze { background: rgba(205,127,50,0.15); color: #CD7F32; }
+.espn-rank-plain  { background: rgba(122,133,153,0.1); color: #7a8599; }
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

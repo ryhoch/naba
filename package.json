@@ -1,0 +1,14 @@
+{
+  "name": "naba",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "cd frontend && npx prisma migrate dev",
+    "db:seed": "cd frontend && npm run db:seed",
+    "setup": "npm run db:up && cd frontend && npm install && npx prisma generate"
+  }
+}
